@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dosti 💛</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Cute background */
+body {
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Floating bubbles */
+.bg {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+  animation: float 12s infinite ease-in-out;
+}
+.bg:nth-child(1) { top: 10%; left: 15%; }
+.bg:nth-child(2) { top: 70%; left: 10%; animation-duration: 16s; }
+.bg:nth-child(3) { top: 20%; left: 75%; animation-duration: 18s; }
+.bg:nth-child(4) { top: 75%; left: 80%; animation-duration: 14s; }
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-80px); }
+  100% { transform: translateY(0); }
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 30px 25px;
+  border-radius: 20px;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  z-index: 10;
+}
+
+.card h2 {
+  font-size: 1.4rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+button {
+  padding: 12px 26px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff7aa2;
+  color: white;
+}
+
+#no {
+  background: #ddd;
+  color: #333;
+  position: relative;
+}
+
+/* Result */
+#result {
+  display: none;
+}
+
+#result h1 {
+  color: #ff7aa2;
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+#result img {
+  width: 180px;
+  border-radius: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="bg"></div>
+<div class="bg"></div>
+<div class="bg"></div>
+
+<!-- Audio -->
+<audio id="music">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Question card -->
+<div class="card" id="card">
+  <h2>
+    Iss Valentine,<br>
+    mere saath ek khaas din?
+  </h2>
+
+  <div class="buttons">
+    <button id="yes">bolo haan 💛</button>
+    <button id="no">ki na 🙈</button>
+  </div>
+</div>
+
+<!-- Result card -->
+<div class="card" id="result">
+  <h1>YAY 🥹💛</h1>
+  <img src="stickerYes.jpg" alt="Sticker">
+</div>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const card = document.getElementById("card");
+const result = document.getElementById("result");
+const music = document.getElementById("music");
+
+/* Escaping NO button */
+function escapeNo() {
+  const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+  const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+  noBtn.style.position = "fixed";
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("mouseenter", escapeNo);
+noBtn.addEventListener("touchstart", escapeNo);
+
+/* YES click = play music + show sticker */
+yesBtn.addEventListener("click", () => {
+  music.currentTime = 0;
+  music.play().catch(() => {});
+
+  card.style.display = "none";
+  result.style.display = "block";
+});
+</script>
+
+</body>
+</html>
